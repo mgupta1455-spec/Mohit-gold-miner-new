@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gold Miner</title>
+  <meta name="description" content="A Gold Miner game built with HTML5 Canvas and vanilla JavaScript." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrapper">
+    <h1>Gold Miner</h1>
+
+    <div class="game-box">
+      <canvas id="game" width="800" height="600"></canvas>
+
+      <!-- Start screen / game over -->
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <h2 id="overlay-title">Gold Miner</h2>
+          <p id="overlay-text">
+            Grab enough gold before time runs out to reach the goal.<br />
+            Click, tap, or press <kbd>Space</kbd> / <kbd>↓</kbd> to drop the hook.<br />
+            Press <kbd>↑</kbd> or <kbd>D</kbd> to use dynamite on a heavy rock.
+          </p>
+          <button id="overlay-btn">Start Game</button>
+        </div>
+      </div>
+
+      <!-- Shop shown between levels -->
+      <div id="shop" class="overlay hidden">
+        <div class="panel shop-panel">
+          <h2 id="shop-title">Level complete!</h2>
+          <p class="shop-info">
+            Money: <strong id="shop-money">$0</strong>
+            &nbsp;·&nbsp; Next goal: <strong id="shop-goal">$0</strong>
+          </p>
+          <div id="shop-items" class="shop-items"></div>
+          <p class="shop-note">Money you spend counts against your next goal.</p>
+          <button id="shop-next">Next Level</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="dyn-btn" class="ctrl">Dynamite (0)</button>
+      <button id="music-btn" class="ctrl">Music: On</button>
+      <button id="sound-btn" class="ctrl">Sound: On</button>
+    </div>
+
+    <p class="help">
+      Gold and diamonds are worth a lot. Rocks are heavy and cheap. Bags (?) hold a surprise.
+    </p>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
